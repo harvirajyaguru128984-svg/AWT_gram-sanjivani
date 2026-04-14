@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gramin Sanjivani - Login & Signup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* Google Translate Script */
+        iframe.goog-te-banner-frame,
+        .goog-te-banner-frame {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        body {
+            top: 0px !important;
+            position: static !important;
+        }
+
+        html {
+            top: 0px !important;
+        }
+
+        .goog-logo-link {
+            display: none !important;
+        }
+
+        .goog-te-gadget {
+            color: transparent !important;
+            font-size: 0px !important;
+        }
+
+        #goog-gt-tt,
+        .goog-tooltip,
+        .goog-tooltip skiptranslate,
+        .skiptranslate.goog-te-banner-frame {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        .goog-te-gadget {
+            color: transparent !important;
+        }
+
+        #goog-gt-tt {
+            display: none !important;
+        }
+
+        .goog-tooltip skiptranslate {
+            display: none !important;
+        }
+
+        :root {
+            --primary-color: #d4af37;
+            /* Gold */
+            --secondary-color: #aa8a2e;
+            /* Deep Gold */
+            --background-color: #000000;
+            /* Black */
+            --surface-color: #1a1a1a;
+            /* Dark Surface */
+            --text-color: #e0e0e0;
+            --white: #ffffff;
+            --error-color: #ff3333;
+            --success-color: #d4af37;
+            --gold-gradient: linear-gradient(45deg, #d4af37, #f9e29c);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 3rem 0 1rem 0;
+            /* Increased top padding */
+            border-bottom: 1px solid var(--primary-color);
+            width: 100%;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a,
+        .lang-btn {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .lang-btn {
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary-color);
+            color: #000;
+        }
+
+        /* Language Dropdown Styles */
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            min-width: 140px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow: hidden;
+            padding: 5px 0;
+            margin-top: 10px;
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-align: right;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(212, 175, 55, 0.2);
+            color: var(--primary-color);
+            padding-right: 25px;
+        }
+
+        .dropdown-content.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lang-dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        /* Main Content Styles */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 2rem auto;
+            display: flex;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--surface-color);
+            border: 1px solid #333;
+        }
+
+        .auth-image {
+            flex: 1;
+            background: url('https://i.ibb.co/1fDBbkGL/image.png') no-repeat center center/cover;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .auth-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6));
+        }
+
+        .auth-image-content {
+            position: relative;
+            z-index: 1;
+            color: var(--white);
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-image-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .auth-form {
+            flex: 1;
+            padding: 3rem 2rem;
+            background: var(--surface-color);
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #0a0a0a;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+            outline: none;
+        }
+
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper .form-control {
+            padding-right: 40px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        .toggle-password:hover {
+            color: var(--white);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 1rem;
+        }
+
+        .forgot-password a {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #0a0a0a;
+            color: var(--white);
+            padding: 1.5rem 0;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .hamburger {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .auth-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+
+            .auth-image {
+                min-height: 200px;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Google Translate Script -->
+    <div id="google_translate_element" style="display: none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'hi,gu,en', autoDisplay: false }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <!-- Google Translate Override Script -->
+    <script>
+        const removeGoogleTranslateBanner = () => {
+            const elements = document.querySelectorAll('.goog-te-banner-frame, iframe.goog-te-banner-frame');
+            elements.forEach(el => {
+                el.style.display = 'none';
+                el.style.visibility = 'hidden';
+            });
+            document.body.style.top = '0px';
+            document.documentElement.style.top = '0px';
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            removeGoogleTranslateBanner();
+            const observer = new MutationObserver(removeGoogleTranslateBanner);
+            observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+            observer.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+
+            // Dropdown Click Handlers for Mobile Devices
+            const langDropdownBtn = document.querySelector('.lang-dropdown .lang-btn');
+            const langDropdownContent = document.querySelector('.lang-dropdown .dropdown-content');
+
+            if (langDropdownBtn && langDropdownContent) {
+                langDropdownBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    langDropdownContent.classList.toggle('show');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!langDropdownBtn.contains(e.target) && !langDropdownContent.contains(e.target)) {
+                        langDropdownContent.classList.remove('show');
+                    }
+                });
+            }
+        });
+    </script>
+
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Gramin Sanjivani</a>
+            <i class="fas fa-bars hamburger" id="hamburgerMenu"></i>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" data-en="Home" data-hi="मुख्य पृष्ठ">Home</a></li>
+                <li><a href="index.html#about" data-en="About" data-hi="हमारे बारे में">About</a></li>
+                <li><a href="index.html#features" data-en="Features" data-hi="विशेषताएं">Features</a></li>
+                <li><a href="#" class="active" data-en="Login/Register" data-hi="लॉगिन/रजिस्टर">Login/Register</a></li>
+                <li><a href="index.html#contact" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+                <li class="lang-dropdown">
+                    <button class="lang-btn">
+                        <i class="fas fa-globe"></i> <span id="langDisplay">English</span> <i
+                            class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 2px;"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a onclick="setLanguage('en')">English</a>
+                        <a onclick="setLanguage('hi')">हिंदी</a>
+                        <a onclick="setLanguage('gu')">ગુજરાતી</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <div class="auth-image">
+                <div class="auth-image-content">
+                    <h2 data-en="Your Health, Our Priority" data-hi="आपका स्वास्थ्य, हमारी प्राथमिकता">Your Health, Our
+                        Priority</h2>
+                    <p data-en="Join MediCare today and experience healthcare like never before. Our platform connects you with the best services."
+                        data-hi="आज ही मेडिकेयर से जुड़ें और स्वास्थ्य सेवा का ऐसा अनुभव करें जैसा पहले कभी नहीं हुआ। हमारा प्लेटफ़ॉर्म आपको सर्वोत्तम सेवाओं से जोड़ता है।">
+                        Join MediCare today and experience healthcare like never before. Our platform connects you with
+                        the best services.</p>
+                </div>
+            </div>
+            <div class="auth-form">
+                <div id="login-form">
+                    <h2 class="form-title" data-en="Login" data-hi="लॉगिन">Login</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="login-id" data-en="Email / Phone Number" data-hi="ईमेल / फोन नंबर">Email / Phone
+                                Number</label>
+                            <input type="text" id="login-id" class="form-control" placeholder="Enter email or phone"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password" data-en="Password" data-hi="पासवर्ड">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="login-password" class="form-control"
+                                    placeholder="Enter password" required>
+                                <i class="fas fa-eye toggle-password" id="toggleLoginPassword"></i>
+                            </div>
+                        </div>
+                        <div class="forgot-password">
+                            <a href="#" data-en="Forgot Password?" data-hi="पासवर्ड भूल गए?">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn" data-en="Login" data-hi="लॉगिन करें">Login</button>
+                    </form>
+                    <div class="form-footer">
+                        <p><span data-en="Don't have an account?" data-hi="खाता नहीं है?">Don't have an account?</span>
+                            <a href="#" id="show-signup" data-en="Sign Up" data-hi="साइन अप">Sign Up</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div id="signup-form" style="display: none;">
+                    <h2 class="form-title" data-en="Create Account" data-hi="खाता बनाएं">Create Account</h2>
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="fullname" data-en="Full Name" data-hi="पूरा नाम">Full Name</label>
+                            <input type="text" id="fullname" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email-phone" data-en="Email / Phone Number" data-hi="ईमेल / फोन नंबर">Email /
+                                Phone Number</label>
+                            <input type="text" id="email-phone" class="form-control" placeholder="Email or Phone Number"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age" data-en="Age" data-hi="आयु" data-gu="ઉંમર">Age</label>
+                            <input type="number" id="age" class="form-control" placeholder="Age" required min="1"
+                                max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender" data-en="Gender" data-hi="लिंग" data-gu="જાતિ">Gender</label>
+                            <select id="gender" class="form-control" required
+                                style="background: #0a0a0a; color: var(--white);">
+                                <option value="" disabled selected data-en="Select Gender" data-hi="लिंग चुनें"
+                                    data-gu="જાતિ પસંદ કરો">Select Gender</option>
+                                <option value="Male" data-en="Male" data-hi="पुरुष" data-gu="પુરુષ">Male</option>
+                                <option value="Female" data-en="Female" data-hi="महिला" data-gu="સ્ત્રી">Female</option>
+                                <option value="Other" data-en="Other" data-hi="अन्य" data-gu="અન્ય">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="conditions" data-en="Chronic Conditions" data-hi="पुरानी बीमारियाँ"
+                                data-gu="ક્રોનિક રોગો">Chronic Conditions</label>
+                            <select id="conditions" class="form-control" required
+                                style="background: #0a0a0a; color: var(--white);">
+                                <option value="None" data-en="None" data-hi="कोई नहीं" data-gu="કોઈ નહી">None</option>
+                                <option value="Diabetes" data-en="Diabetes" data-hi="मधुमेह" data-gu="ડાયાબિટીસ">
+                                    Diabetes</option>
+                                <option value="BP" data-en="Blood Pressure (BP)" data-hi="रक्तचाप (BP)"
+                                    data-gu="બ્લડ પ્રેશર (BP)">Blood Pressure (BP)</option>
+                                <option value="Both" data-en="Both (Diabetes & BP)" data-hi="दोनों"
+                                    data-gu="બંને (ડાયાબિટીસ અને BP)">Both (Diabetes & BP)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" data-en="Password" data-hi="पासवर्ड"
+                                data-gu="પાસવર્ડ">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="password" class="form-control" placeholder="Create password"
+                                    required>
+                                <i class="fas fa-eye toggle-password" id="toggleSignupPassword"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password" data-en="Confirm Password"
+                                data-hi="पासवर्ड की पुष्टि करें">Confirm Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="confirm-password" class="form-control"
+                                    placeholder="Confirm password" required>
+                                <i class="fas fa-eye toggle-password" id="toggleConfirmPassword"></i>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" data-en="Sign Up" data-hi="साइन अप करें">Sign Up</button>
+                    </form>
+                    <div class="form-footer">
+                        <p><span data-en="Already have an account?" data-hi="पहले से ही एक खाता है?">Already have an
+                                account?</span> <a href="#" id="show-login" data-en="Login" data-hi="लॉगिन">Login</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MediCare. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All rights
+                    reserved.</span></p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const showSignupLink = document.getElementById('show-signup');
+        const showLoginLink = document.getElementById('show-login');
+        const loginFormEl = document.getElementById('loginForm');
+        const signupFormEl = document.getElementById('signupForm');
+
+        // Toggle logic
+        showSignupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'block';
+        });
+
+        showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        });
+
+        // Password Visibility Toggle
+        function setupPasswordToggle(toggleId, inputId) {
+            const toggleIcon = document.getElementById(toggleId);
+            const passwordInput = document.getElementById(inputId);
+
+            toggleIcon.addEventListener('click', function (e) {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        }
+
+        setupPasswordToggle('toggleLoginPassword', 'login-password');
+        setupPasswordToggle('toggleSignupPassword', 'password');
+        setupPasswordToggle('toggleConfirmPassword', 'confirm-password');
+
+        // Handle Login Submission
+        loginFormEl.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('login-id').value;
+            const password = document.getElementById('login-password').value;
+            const submitBtn = loginFormEl.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = 'Loging in...';
+            submitBtn.disabled = true;
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                alert("Login Successful!");
+                window.location.href = 'index.html';
+            } catch (error) {
+                alert("Login Failed: " + error.message);
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Handle Signup Submission
+        signupFormEl.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email-phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const conditions = document.getElementById('conditions').value;
+            const submitBtn = signupFormEl.querySelector('button[type="submit"]');
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = 'Creating account...';
+            submitBtn.disabled = true;
+
+            try {
+                // Generate safe remedies based on conditions
+                let remedyEn = "Stay hydrated, exercise regularly, and eat a balanced diet.";
+                let remedyHi = "हाइड्रेटेड रहें, नियमित व्यायाम करें, और संतुलित आहार लें।";
+                let remedyGu = "હાઈડ્રેટેડ રહો, નિયમિત કસરત કરો અને સંતુલિત આહાર લો.";
+
+                if (conditions === 'Diabetes') {
+                    remedyEn = "Monitor blood sugar daily, avoid sugary foods, and eat high-fiber meals.";
+                    remedyHi = "रोजाना ब्लड शुगर चेक करें, मीठे से बचें और हाई-फाइबर खाना खाएं।";
+                    remedyGu = "દરરોજ બ્લડ સુગર તપાસો, ગળ્યા ખોરાક ટાળો અને ઉચ્ચ ફાઇબર વાળો ખોરાક લો.";
+                } else if (conditions === 'BP') {
+                    remedyEn = "Reduce salt intake, practice yoga/meditation, and take regular walks.";
+                    remedyHi = "नमक कम खाएं, योग/ध्यान करें, और नियमित टहलें।";
+                    remedyGu = "મીઠું ઓછું ખાઓ, યોગ/ધ્યાન કરો અને નિયમિત ચાલો.";
+                } else if (conditions === 'Both') {
+                    remedyEn = "Strictly monitor sugar and BP, avoid salt/sugar, eat greens, and do light cardio.";
+                    remedyHi = "शुगर और बीपी पर नजर रखें, नमक/चीनी से बचें, और हल्का व्यायाम करें।";
+                    remedyGu = "સુગર અને બીપીનું ધ્યાન રાખો, મીઠું/ખાંડ ટાળો, લીલા શાકભાજી ખાઓ અને હળવી કસરત કરો.";
+                }
+
+                const personalizedRemedies = { en: remedyEn, hi: remedyHi, gu: remedyGu };
+
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Save user profile details to Firestore
+                await setDoc(doc(db, "users", user.uid), {
+                    fullname,
+                    email,
+                    age,
+                    gender,
+                    conditions,
+                    personalizedRemedies,
+                    role: 'patient',
+                    createdAt: new Date()
+                });
+
+                // Display remedies in the currently selected language
+                // Display remedies in the currently selected language
+                let currentLang = localStorage.getItem('preferredLang') || 'en';
+
+                alert(`Account created successfully!\n\nPersonalized Remedy:\n${personalizedRemedies[currentLang]}`);
+                window.location.href = 'index.html';
+            } catch (error) {
+                alert("Signup Failed: " + error.message);
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // 0. Hamburger Menu Logic
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const navLinksId = document.getElementById('navLinks');
+        if (hamburgerMenu && navLinksId) {
+            hamburgerMenu.addEventListener('click', () => {
+                navLinksId.classList.toggle('active');
+            });
+        }
+
+        // Dropdown Language Selection Logic
+        window.setLanguage = function (langCode) {
+            localStorage.setItem('preferredLang', langCode);
+            window.location.reload();
+        };
+
+        let currentLang = localStorage.getItem('preferredLang') || 'en';
+
+        const getLangDisplayName = (l) => {
+            if (l === 'hi') return 'हिंदी';
+            if (l === 'gu') return 'ગુજરાતી';
+            return 'English';
+        };
+
+        const langDisplay = document.getElementById('langDisplay');
+        if (langDisplay) {
+            langDisplay.innerText = getLangDisplayName(currentLang);
+        }
+
+        const updateTranslateWidget = (langCode) => {
+            const select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+            }
+        };
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (currentLang !== 'en') {
+                    updateTranslateWidget(currentLang);
+                }
+            }, 1000); // Allow widget to load
+        });
+    </script>
+</body>
+
+</html>
