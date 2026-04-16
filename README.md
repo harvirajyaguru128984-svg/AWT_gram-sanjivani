@@ -109,12 +109,6 @@ Gramin-Health AI is a **Multi-Modal AI Healthcare Assistant** combining:
 
 ---
 
-## 👨‍💻 Contributors
-
-- Devarsh Bhatt  
-- Dhaval Chavda  
-
----
 
 ## ❤️ Built For
 
